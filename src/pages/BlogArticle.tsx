@@ -7,7 +7,7 @@ import { Section, SectionHeading } from '../components/ui/Section';
 import { Reveal } from '../components/ui/Reveal';
 import { ButtonLink } from '../components/ui/Button';
 import { LeadCTA } from '../components/ui/LeadCTA';
-import { blogImageByCategory, blogPosts } from '../data/blog';
+import { blogPosts } from '../data/blog';
 
 export function BlogArticle() {
   const { slug } = useParams<{slug: string;}>();
@@ -66,7 +66,7 @@ export function BlogArticle() {
         <div className="max-w-3xl">
           <div className="overflow-hidden rounded-panel border border-brand-100 bg-brand-50 shadow-ring">
             <img
-              src={blogImageByCategory[post.category]}
+              src={post.image}
               alt={post.title}
               className="h-64 w-full object-cover sm:h-80"
               loading="lazy"

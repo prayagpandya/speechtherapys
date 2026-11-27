@@ -6,7 +6,7 @@ import { PageHero } from '../components/ui/PageHero';
 import { Section, SectionHeading } from '../components/ui/Section';
 import { Reveal } from '../components/ui/Reveal';
 import { LeadCTA } from '../components/ui/LeadCTA';
-import { blogCategories, blogImageByCategory, blogPosts, type BlogCategory } from '../data/blog';
+import { blogCategories, blogPosts, type BlogCategory } from '../data/blog';
 import { LOGO_URL } from '../data/site';
 
 const PER_PAGE = 9;
@@ -63,7 +63,7 @@ export function Blog() {
             <div className="flex w-full items-center justify-center bg-gradient-to-br from-brand-50 via-white to-accent-50 p-6 sm:p-8 lg:w-[46%] lg:p-10">
               <div className="w-full overflow-hidden rounded-[26px] border border-brand-100 bg-white p-3 shadow-soft sm:p-5">
                 <img
-                  src={blogImageByCategory[featured.category]}
+                  src={featured.image}
                   alt={featured.title}
                   className="h-56 w-full rounded-2xl object-cover sm:h-64"
                   loading="lazy"
@@ -180,7 +180,7 @@ export function Blog() {
             <Reveal as="li" key={post.id} delay={Math.min(index * 0.04, 0.28)}>
                   <article className="group flex h-full flex-col overflow-hidden rounded-panel border border-brand-100 bg-white shadow-ring transition-[transform,box-shadow,border-color] duration-200 ease-premium hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
                     <img
-                      src={blogImageByCategory[post.category]}
+                      src={post.image}
                       alt={post.title}
                       className="h-44 w-full object-cover"
                       loading="lazy"
