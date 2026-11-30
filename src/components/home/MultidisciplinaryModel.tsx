@@ -7,7 +7,7 @@ import { disciplines } from '../../data/services';
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
-export function MultidisciplinaryModel({ showTeamImage = false }: {showTeamImage?: boolean;}) {
+export function MultidisciplinaryModel() {
   return (
     <Section tone="deep">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -17,7 +17,7 @@ export function MultidisciplinaryModel({ showTeamImage = false }: {showTeamImage
             title="When Professionals Work Together, Children Get a More Connected Plan."
             invert
             description={
-            <>
+              <>
                 <p>
                   A child may have difficulty communicating because of hearing, language, speech,
                   developmental or other factors.
@@ -28,8 +28,19 @@ export function MultidisciplinaryModel({ showTeamImage = false }: {showTeamImage
                 </p>
                 <p>That is why PARC brings multiple disciplines together.</p>
               </>
-            } />
-          
+            }
+          />
+          <Reveal>
+            <figure className="mt-8 overflow-hidden rounded-panel border border-white/20 bg-white shadow-soft">
+              <img
+                src="/multidisciplinary-team.png"
+                alt="PARC's multidisciplinary team supporting a child with audiology, speech, occupational, education and developmental therapy"
+                className="block aspect-[4/3] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </Reveal>
         </div>
 
         <div className="lg:col-span-7">
@@ -76,17 +87,6 @@ export function MultidisciplinaryModel({ showTeamImage = false }: {showTeamImage
         </div>
       </div>
 
-      {showTeamImage ?
-      <figure className="mt-12 overflow-hidden rounded-panel border border-white/20 bg-white shadow-lift">
-        <img
-          src="/team-coordinated-care.png"
-          alt="One child, one team, and one coordinated approach, with an audiologist, speech therapist, and occupational therapist working together"
-          className="block h-auto w-full"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure> :
-      null}
     </Section>);
 
 }

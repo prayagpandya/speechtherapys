@@ -23,9 +23,9 @@ export function Home() {
       <ProcessTimeline />
       <WhyParc />
       <ServicesGrid />
-      <MultidisciplinaryModel showTeamImage />
+      <MultidisciplinaryModel />
       <AssessmentSection />
-      <ParentQuestions />
+      <ParentQuestions showImage={false} />
       <LeadCTA />
       <NashikSeo />
       <EnquiryForm />

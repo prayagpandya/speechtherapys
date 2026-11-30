@@ -33,6 +33,7 @@ export function ServicePageTemplate({
   h1,
   intro,
   image,
+  imageAlt,
   areasTitle,
   areasIntro,
   areas,
@@ -49,6 +50,7 @@ export function ServicePageTemplate({
         title={h1}
         intro={intro}
         image={image}
+        imageAlt={imageAlt}
         actions={
         <>
             <ButtonLink

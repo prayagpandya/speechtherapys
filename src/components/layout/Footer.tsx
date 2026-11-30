@@ -18,7 +18,7 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-brand-700 text-brand-100">
+    <footer className="bg-brand-800 text-brand-100">
       <div className="mx-auto w-full max-w-content px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon, ChevronRightIcon, EarIcon, TargetIcon, UsersIcon } from 'lucide-react';
-import { LOGO_URL } from '../../data/site';
 import { Reveal } from './Reveal';
 
 type PageHeroProps = {
@@ -13,7 +12,7 @@ type PageHeroProps = {
   actions?: React.ReactNode;
 };
 
-export function PageHero({ eyebrow, title, intro, image, actions }: PageHeroProps) {
+export function PageHero({ eyebrow, title, intro, image, imageAlt, actions }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden bg-brand-700 pb-16 pt-10 text-white sm:pb-20 sm:pt-14">
       <div
@@ -52,16 +51,17 @@ export function PageHero({ eyebrow, title, intro, image, actions }: PageHeroProp
 
           {image ?
           <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[28px] border border-white/15 bg-gradient-to-br from-brand-50 via-white to-accent-50 p-4 shadow-lift sm:p-5">
+              <div className="overflow-hidden rounded-panel border border-white/20 bg-white p-4 shadow-soft sm:p-5">
                 <div className="rounded-[22px] border border-brand-100 bg-white p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="relative overflow-hidden rounded-[18px] border border-brand-100 bg-brand-50">
                     <img
-                      src={LOGO_URL}
-                      alt="PARC – Pediatric Audiological Rehabilitation Center logo"
-                      className="h-14 w-auto object-contain sm:h-16"
-                      loading="lazy"
-                      decoding="async" />
-                    <span className="rounded-full bg-brand-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-600">
+                      src={image}
+                      alt={imageAlt || 'PARC pediatric therapy session'}
+                      className="block aspect-[4/3] w-full object-cover"
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-600">
                       Care Path
                     </span>
                   </div>
@@ -98,7 +98,7 @@ export function PageHero({ eyebrow, title, intro, image, actions }: PageHeroProp
                     </div>
                   </div>
 
-                  <div className="mt-5 rounded-2xl bg-gradient-to-r from-accent-100 via-white to-brand-50 p-3">
+                  <div className="mt-5 rounded-2xl border-l-4 border-accent-500 bg-brand-50 p-3">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Child-first</span>
                       <ArrowRightIcon className="h-4 w-4 text-brand-500" strokeWidth={2} />

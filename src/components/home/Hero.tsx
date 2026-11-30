@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   BabyIcon,
   CalendarCheckIcon,
@@ -41,27 +41,27 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.05}>
-              <h1 className="mt-4 max-w-[8ch] break-words font-display text-[clamp(2.2rem,6vw,5rem)] font-bold leading-[0.85] tracking-[-0.05em] text-brand-700 sm:mt-6 sm:max-w-none lg:text-[3.6rem]">
+              <h1 className="mt-4 max-w-[13ch] font-display text-[clamp(2.2rem,6vw,5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-copy-primary sm:mt-6 sm:max-w-none lg:text-[3.6rem]">
                 Helping Every Child{' '}
                 <span className="relative inline-block align-baseline">
                   <span className="relative z-10">Hear, Communicate &amp; Grow.</span>
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-[0.1em] z-0 h-[0.18em] rounded-full bg-accent-500/60 sm:h-[0.28em]" />
+                    className="absolute inset-x-0 bottom-[-0.06em] z-0 h-[0.14em] rounded-full bg-accent-500/45 sm:h-[0.18em]" />
                   
                 </span>
               </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p className="mt-4 max-w-[22rem] text-[0.76rem] font-semibold leading-snug text-brand-500 sm:mt-6 sm:text-xl">
+              <p className="mt-4 max-w-[34rem] text-base font-semibold leading-relaxed text-brand-600 sm:mt-6 sm:text-xl">
                 Multidisciplinary pediatric audiology, speech, occupational therapy, sensory support,
                 and special education in Nashik.
               </p>
             </Reveal>
 
             <Reveal delay={0.14}>
-              <div className="mt-4 max-w-[22rem] space-y-3 text-[0.78rem] leading-relaxed text-brand-800/75 sm:text-base">
+              <div className="mt-4 max-w-[34rem] space-y-3 text-sm leading-relaxed text-copy-secondary sm:text-base">
                 <p>
                   At PARC, we support children with hearing, speech, language, learning, sensory and
                   developmental needs through compassionate, child-centred care.
@@ -79,7 +79,7 @@ export function Hero() {
                   to="/contact"
                   size="lg"
                   className="w-full justify-center sm:w-auto"
-                  icon={<CalendarCheckIcon className="h-4 w-3" strokeWidth={2} />}>
+                  icon={<CalendarCheckIcon className="h-4 w-4" strokeWidth={2} />}>
                   Book an Assessment
                 </ButtonLink>
                 <ButtonLink
@@ -125,7 +125,7 @@ function HeroVisual() {
       transition={{ duration: 0.3, ease: EASE, delay: 0.1 }}
       className="relative">
       
-      <div className="relative mx-auto w-full max-w-[21.5rem] overflow-hidden rounded-[28px] border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-accent-50 p-3 shadow-lift sm:max-w-none sm:p-6">
+      <div className="relative mx-auto w-full max-w-[21.5rem] overflow-hidden rounded-panel border border-brand-100 bg-white p-3 shadow-soft sm:max-w-none sm:p-6">
         <div className="rounded-[22px] border border-brand-100 bg-white p-3 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <img
@@ -186,7 +186,7 @@ function HeroVisual() {
             ))}
           </div>
 
-          <div className="mt-4 rounded-2xl bg-gradient-to-r from-brand-100 via-accent-50 to-white p-4">
+          <div className="mt-4 rounded-2xl border-l-4 border-accent-500 bg-brand-50 p-4">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-500">Support</p>
@@ -247,13 +247,14 @@ function HeroVisual() {
 
 function SoundWave() {
   const bars = [10, 18, 26, 16, 22, 12, 20];
+  const prefersReducedMotion = useReducedMotion();
   return (
     <div className="mt-1 flex h-6 items-end gap-1">
       {bars.map((height, index) =>
       <motion.span
         key={index}
         className="w-1 rounded-full bg-brand-400"
-        animate={{ height: [height * 0.5, height, height * 0.6] }}
+        animate={prefersReducedMotion ? undefined : { height: [height * 0.5, height, height * 0.6] }}
         transition={{
           duration: 1.2,
           repeat: Infinity,

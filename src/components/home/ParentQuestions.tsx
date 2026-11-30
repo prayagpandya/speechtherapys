@@ -4,7 +4,7 @@ import { Section, SectionHeading } from '../ui/Section';
 import { Reveal } from '../ui/Reveal';
 import { parentQuestions } from '../../data/services';
 
-export function ParentQuestions() {
+export function ParentQuestions({ showImage = true }: {showImage?: boolean;}) {
   const [active, setActive] = useState<number | null>(null);
 
   return (
@@ -14,6 +14,7 @@ export function ParentQuestions() {
         title="You Know Your Child Best. We Help You Understand What Comes Next."
         align="center" />
       
+      {showImage ?
       <figure className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-panel border border-brand-100 bg-brand-50 shadow-ring">
         <img
           src="/parent-child-questions.png"
@@ -22,7 +23,8 @@ export function ParentQuestions() {
           loading="lazy"
           decoding="async"
         />
-      </figure>
+      </figure> :
+      null}
 
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {parentQuestions.map((question, index) =>

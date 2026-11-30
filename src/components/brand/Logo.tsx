@@ -9,13 +9,9 @@ type LogoProps = {
   invert?: boolean;
 };
 
-/**
- * The supplied PARC logo artwork has a solid dark background baked into the file,
- * so it is presented unmodified inside a dark brand tile.
- */
 export function LogoMark({ height = 48, className = '' }: {height?: number;className?: string;}) {
   const maxHeight = Math.max(36, height);
-  const maxWidth = Math.max(84, maxHeight * (1280 / 853));
+  const maxWidth = Math.max(84, maxHeight * (671 / 586));
 
   return (
     <span
@@ -30,8 +26,7 @@ export function LogoMark({ height = 48, className = '' }: {height?: number;class
         alt="PARC – Pediatric Audiological Rehabilitation Center logo"
         className="h-full w-full object-contain"
         loading="eager"
-        decoding="async"
-        style={{ objectFit: 'contain', objectPosition: 'center center' }} />
+        decoding="async" />
       
     </span>);
 

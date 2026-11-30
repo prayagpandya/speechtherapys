@@ -1,4 +1,4 @@
-export const LOGO_URL = "/logo1.png";
+export const LOGO_URL = "/parc-logo.png";
 
 
 export const site = {
@@ -64,10 +64,10 @@ export const serviceNav: NavItem[] = [
 export const images = {
   hero: "/9f794922-019a-4bed-99b8-6ba0867e8377.jpg",
   about: "/0ee51f32-44af-4f0a-8ae6-1a528a4da87d.jpg",
-  audiology: "/e5f3bc45-7df4-4122-9f99-4edfbd5bb439.jpg",
+  audiology: "/pediatric-audiology.png",
 
-  speech: "/1d2a2d76-d936-4ae7-a1ad-ef5df34aab98.jpg",
-  ot: "/b46b75e3-a31c-46e5-8f29-acd99546d5f3.jpg",
+  speech: "/speech-development.png",
+  ot: "/occupational-therapy.png",
   sensory: "/283c30d5-5a34-40d7-a45e-cd25820d870f.jpg",
 
   education: "/e2e6aed2-4f43-4199-8e5f-797cf3955f52.jpg",

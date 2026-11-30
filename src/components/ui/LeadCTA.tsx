@@ -27,12 +27,21 @@ export function LeadCTA({
   whatsappMessage
 }: LeadCTAProps) {
   return (
-    <section className="relative overflow-hidden bg-brand-500 py-16 text-white sm:py-20 lg:py-24">
+    <section className="relative isolate overflow-hidden bg-brand-700 pt-24 pb-36 text-white sm:pt-28 sm:pb-40 lg:pt-36 lg:pb-48">
+      <img
+        src="/parent-child-questions.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+        loading="lazy"
+        decoding="async"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-brand-700/85" />
       <SoundPattern />
-      <div className="relative mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.6rem]">
+            <h2 className="font-display text-center text-2xl font-extrabold leading-tight sm:text-3xl lg:text-[2.6rem]">
               {title}
             </h2>
           </Reveal>

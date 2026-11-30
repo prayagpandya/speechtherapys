@@ -63,7 +63,7 @@ export function SectionHeading({
       
       {eyebrow ?
       <p
-        className={`mb-3 text-sm font-semibold ${invert ? 'text-accent-300' : 'text-brand-500'}`}>
+        className={`mb-3 text-sm font-semibold ${invert ? 'text-accent-300' : 'text-accent-600'}`}>
         
           {eyebrow}
         </p> :
@@ -73,14 +73,14 @@ export function SectionHeading({
         level === 'h1' ?
         'text-3xl sm:text-4xl lg:text-[3.25rem]' :
         'text-2xl sm:text-3xl lg:text-[2.5rem]'} ${
-        invert ? 'text-white' : 'text-brand-700'}`}>
+        invert ? 'text-white' : 'text-copy-primary'}`}>
         
         {title}
       </Tag>
       {description ?
       <div
         className={`mt-5 space-y-4 text-base leading-relaxed sm:text-lg ${
-        invert ? 'text-brand-100' : 'text-brand-800/75'}`
+        invert ? 'text-brand-100' : 'text-copy-secondary'}`
         }>
         
           {description}

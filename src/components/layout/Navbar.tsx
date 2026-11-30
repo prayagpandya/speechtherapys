@@ -37,10 +37,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-200 ease-premium ${
+      className={`sticky top-0 z-50 w-full border-b border-brand-100 bg-white/90 shadow-soft backdrop-blur-lg transition-[background-color,box-shadow] duration-200 ease-premium ${
       scrolled || menuOpen ?
-      'border-b border-brand-100 bg-white/95 shadow-soft backdrop-blur-md' :
-      'border-b border-transparent bg-white/70 backdrop-blur-sm'}`
+      'bg-white/95 shadow-soft' :
+      'bg-white/90 shadow-none'}`
       }>
       
       <a
@@ -50,8 +50,8 @@ export function Navbar() {
         Skip to content
       </a>
 
-      <div className="mx-auto flex w-full max-w-content items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
-        <LogoLink height={90} />
+      <div className="mx-auto flex w-full max-w-content items-center justify-between gap-4 px-5 py-2.5 sm:px-8 lg:px-10">
+        <LogoLink height={76} />
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {primaryNav.slice(0, 2).map((item) =>
@@ -61,15 +61,18 @@ export function Navbar() {
           <div
             className="relative"
             onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}>
+            onMouseLeave={() => setServicesOpen(false)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') setServicesOpen(false);
+            }}>
             
             <button
               type="button"
-              onClick={() => setServicesOpen((v) => !v)}
+              onClick={() => setServicesOpen(true)}
               aria-expanded={servicesOpen}
               aria-haspopup="true"
-              className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ${
-              isServiceRoute ? 'bg-brand-100 text-brand-700' : 'text-brand-800/80 hover:bg-brand-50'}`
+              className={`flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+              isServiceRoute ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200' : 'text-copy-secondary hover:bg-brand-50 hover:text-brand-700'}`
               }>
               
               Services
@@ -93,7 +96,7 @@ export function Navbar() {
                   <li key={item.to}>
                         <Link
                       to={item.to}
-                      className="block rounded-2xl px-4 py-2.5 text-sm font-medium text-brand-800/85 transition-colors duration-150 hover:bg-brand-50 hover:text-brand-600">
+                      className="block rounded-xl px-4 py-2.5 text-sm font-medium text-copy-primary transition-colors duration-150 hover:bg-brand-50 hover:text-brand-600">
                       
                           {item.label}
                         </Link>
@@ -126,7 +129,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-brand-200 bg-white text-brand-700 transition-colors duration-150 hover:bg-brand-50 xl:hidden">
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-200 bg-white text-brand-700 transition-colors duration-150 hover:bg-brand-50 xl:hidden">
             
             {menuOpen ?
             <XIcon className="h-5 w-5" strokeWidth={2} /> :
@@ -145,7 +148,7 @@ export function Navbar() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.22, ease: EASE }}
-          className="fixed inset-x-0 top-[81px] z-40 max-h-[calc(100vh-81px)] overflow-y-auto border-t border-brand-100 bg-white px-5 pb-10 pt-4 shadow-lift xl:hidden">
+          className="absolute inset-x-0 top-full z-40 max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-brand-100 bg-white px-5 pb-10 pt-4 shadow-lift xl:hidden">
           
             <nav aria-label="Mobile navigation">
               <ul className="space-y-1">
@@ -159,8 +162,8 @@ export function Navbar() {
                     <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                  `block rounded-2xl px-4 py-3 text-base font-semibold transition-colors duration-150 ${
-                  isActive ? 'bg-brand-100 text-brand-700' : 'text-brand-800/85 hover:bg-brand-50'}`
+                  `block rounded-xl px-4 py-3 text-base font-semibold transition-colors duration-150 ${
+                  isActive ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200' : 'text-copy-primary hover:bg-brand-50'}`
 
                   }>
                   
@@ -193,8 +196,8 @@ function TopLink({ to, label }: {to: string;label: string;}) {
     <NavLink
       to={to}
       className={({ isActive }) =>
-      `rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ${
-      isActive ? 'bg-brand-100 text-brand-700' : 'text-brand-800/80 hover:bg-brand-50'}`
+      `rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+      isActive ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200' : 'text-copy-secondary hover:bg-brand-50 hover:text-brand-700'}`
 
       }>
       

@@ -5,7 +5,7 @@ type Variant = 'primary' | 'accent' | 'outline' | 'ghost' | 'white';
 type Size = 'md' | 'lg';
 
 const base =
-'group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[transform,background-color,color,border-color,box-shadow] duration-200 ease-premium hover:-translate-y-0.5 active:translate-y-0';
+'group inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[transform,background-color,color,border-color,box-shadow] duration-200 ease-premium hover:-translate-y-0.5 active:translate-y-0';
 
 const variants: Record<Variant, string> = {
   primary: 'bg-brand-500 text-white shadow-soft hover:bg-brand-600 hover:shadow-lift',
