@@ -57,7 +57,7 @@ export function PageHero({ eyebrow, title, intro, image, imageAlt, actions }: Pa
                     <img
                       src={image}
                       alt={imageAlt || 'PARC pediatric therapy session'}
-                      className="block aspect-[4/3] w-full object-cover"
+                      className="block aspect-[3/2] w-full object-cover"
                       loading="eager"
                       decoding="async"
                     />

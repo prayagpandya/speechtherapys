@@ -172,13 +172,13 @@ function HeroVisual() {
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
             {[images.audiology, images.speech, images.ot].map((image, index) => (
               <div key={image} className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-ring">
                 <img
                   src={image}
                   alt={['Audiology care', 'Speech therapy support', 'Occupational therapy support'][index]}
-                  className="h-24 w-full object-cover sm:h-28"
+                  className="aspect-[3/2] w-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />

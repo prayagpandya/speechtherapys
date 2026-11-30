@@ -11,8 +11,12 @@ export const site = {
   whatsappNumber: '919876543210',
   emailDisplay: 'info@parcnashik.com',
   emailHref: 'mailto:info@parcnashik.com',
-  addressLines: ['PARC – Pediatric Audiological Rehabilitation Center', 'Nashik, Maharashtra, India'],
-  mapsHref: 'https://www.google.com/maps/search/?api=1&query=Nashik+Maharashtra'
+  addressLines: [
+    'Shop No. 70740, 7th Floor, Roongtha Shopping Hub',
+    'Indira Nagar, Agra-Mumbai Highway',
+    'Nashik, Maharashtra 422009, India'
+  ],
+  mapsHref: 'https://www.google.com/maps/search/?api=1&query=Shop+No.+70740%2C+7th+Floor%2C+Roongtha+Shopping+Hub%2C+Indira+Nagar%2C+Agra-Mumbai+Highway%2C+Nashik%2C+Maharashtra+422009%2C+India'
 };
 
 export function whatsappLink(message?: string): string {

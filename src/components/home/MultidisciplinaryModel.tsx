@@ -34,8 +34,8 @@ export function MultidisciplinaryModel() {
             <figure className="mt-8 overflow-hidden rounded-panel border border-white/20 bg-white shadow-soft">
               <img
                 src="/multidisciplinary-team.png"
-                alt="PARC's multidisciplinary team supporting a child with audiology, speech, occupational, education and developmental therapy"
-                className="block aspect-[4/3] w-full object-cover"
+                alt="PARC multidisciplinary team with a child; the image highlights audiology, speech and language, occupational therapy, special education and developmental therapy."
+                className="block h-auto w-full"
                 loading="lazy"
                 decoding="async"
               />
